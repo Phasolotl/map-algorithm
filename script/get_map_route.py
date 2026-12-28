@@ -6,6 +6,7 @@ import json
 import math
 import os
 import sys
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from dotenv import load_dotenv
@@ -100,8 +101,26 @@ def fetch_routes(origin, destination, api_key):
         with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
             response_data = json.loads(response.read().decode("utf-8"))
     except HTTPError as error:
+        try:
+            error_body = json.loads(error.read().decode("utf-8"))
+            api_error = error_body.get("error", {})
+            message = api_error.get("message", "") if isinstance(api_error, dict) else ""
+            status = api_error.get("status", "") if isinstance(api_error, dict) else ""
+        except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+            message = ""
+            status = ""
+        is_quota_error = (
+            error.code == 429
+            or status in {"RESOURCE_EXHAUSTED", "QUOTA_EXCEEDED"}
+            or "quota" in message.lower()
+            or "rate limit" in message.lower()
+        )
+        category = "quota/rate limit" if is_quota_error else "request"
+        detail = ": {}".format(message) if message else ""
         raise RoutesApiError(
-            "Google Routes API returned HTTP {}.".format(error.code)
+            "Google Routes API {} error (HTTP {}){}.".format(
+                category, error.code, detail
+            )
         ) from None
     except URLError as error:
         raise RoutesApiError(
@@ -116,9 +135,19 @@ def fetch_routes(origin, destination, api_key):
         error = response_data["error"]
         if isinstance(error, dict):
             message = error.get("message", "The API rejected the request.")
+            status = error.get("status", "")
         else:
             message = str(error)
-        raise RoutesApiError("Google Routes API error: {}.".format(message))
+            status = ""
+        is_quota_error = (
+            status in {"RESOURCE_EXHAUSTED", "QUOTA_EXCEEDED"}
+            or "quota" in message.lower()
+            or "rate limit" in message.lower()
+        )
+        category = "quota/rate limit" if is_quota_error else "request"
+        raise RoutesApiError(
+            "Google Routes API {} error: {}.".format(category, message)
+        )
 
     routes = response_data.get("routes", [])
     if not isinstance(routes, list):
@@ -176,11 +205,57 @@ def shortest_route(origin_name, destination_name, landmarks, api_key):
 
 
 def write_results(csv_path, results):
-    """Write route results to a CSV file."""
-    with open(csv_path, "w", encoding="utf-8", newline="") as csv_file:
+    """Append route results to a CSV file, creating its header when needed."""
+    file_exists = os.path.exists(csv_path)
+    if file_exists and os.path.getsize(csv_path) > 0:
+        with open(csv_path, "r", encoding="utf-8-sig", newline="") as csv_file:
+            reader = csv.DictReader(csv_file)
+            if reader.fieldnames is None or not set(OUTPUT_COLUMNS).issubset(
+                reader.fieldnames
+            ):
+                raise ValueError(
+                    "Output CSV must contain the route result columns written by this script."
+                )
+
+    needs_header = not file_exists or os.path.getsize(csv_path) == 0
+    with open(csv_path, "a", encoding="utf-8", newline="") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=OUTPUT_COLUMNS)
-        writer.writeheader()
+        if needs_header:
+            writer.writeheader()
         writer.writerows(results)
+        csv_file.flush()
+        os.fsync(csv_file.fileno())
+
+
+def load_completed_pairs(csv_path):
+    """Read successful pairs from an existing output CSV for resume support."""
+    if not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0:
+        return set()
+
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as csv_file:
+        reader = csv.DictReader(csv_file)
+        if reader.fieldnames is None or not set(OUTPUT_COLUMNS).issubset(
+            reader.fieldnames
+        ):
+            raise ValueError(
+                "Output CSV must contain the route result columns written by this script."
+            )
+        return {
+            (row["origin"], row["destination"])
+            for row in reader
+            if row.get("status") == "ok" and row.get("origin") and row.get("destination")
+        }
+
+
+def generate_all_pairs(landmarks):
+    """Return every directed pair of distinct landmarks in input order."""
+    names = list(landmarks)
+    return [
+        (origin, destination)
+        for origin in names
+        for destination in names
+        if origin != destination
+    ]
 
 
 def build_argument_parser():
@@ -191,7 +266,7 @@ def build_argument_parser():
         ),
         epilog=(
             "Example: python get_map_route.py --landmarks landmarks.csv "
-            '--pair "Central Station" "City Hall" --output routes.csv. '
+            "--all-pairs --output routes.csv --delay 1. "
             "Set GOOGLE_MAPS_API_KEY in the environment before running."
         ),
     )
@@ -200,18 +275,29 @@ def build_argument_parser():
         required=True,
         help="CSV file containing name, latitude, and longitude columns.",
     )
-    parser.add_argument(
+    pair_group = parser.add_mutually_exclusive_group(required=True)
+    pair_group.add_argument(
         "--pair",
         nargs=2,
         action="append",
         metavar=("ORIGIN", "DESTINATION"),
-        required=True,
         help="Landmark names to route between; may be supplied more than once.",
+    )
+    pair_group.add_argument(
+        "--all-pairs",
+        action="store_true",
+        help="Route between every ordered pair of distinct landmarks.",
     )
     parser.add_argument(
         "--output",
         default="routes.csv",
         help="Output CSV path (default: routes.csv).",
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=1.0,
+        help="Seconds to wait between API requests (default: 1).",
     )
     return parser
 
@@ -226,7 +312,16 @@ def main(argv=None):
 
     try:
         landmarks = load_landmarks(args.landmarks)
-        for origin_name, destination_name in args.pair:
+        if os.path.normcase(os.path.abspath(args.landmarks)) == os.path.normcase(
+            os.path.abspath(args.output)
+        ):
+            raise ValueError("Output CSV must not be the same file as the landmarks CSV.")
+
+        if not math.isfinite(args.delay) or args.delay < 0:
+            raise ValueError("--delay must be a finite number zero or greater.")
+
+        pairs = generate_all_pairs(landmarks) if args.all_pairs else args.pair
+        for origin_name, destination_name in pairs:
             if origin_name not in landmarks:
                 raise ValueError("Unknown origin landmark: {!r}.".format(origin_name))
             if destination_name not in landmarks:
@@ -234,16 +329,57 @@ def main(argv=None):
                     "Unknown destination landmark: {!r}.".format(destination_name)
                 )
 
-        results = [
-            shortest_route(origin, destination, landmarks, api_key)
-            for origin, destination in args.pair
-        ]
-        write_results(args.output, results)
+        completed_pairs = load_completed_pairs(args.output)
+        requests_made = 0
+        newly_saved = 0
+        total_pairs = len(pairs)
+        for pair_number, (origin, destination) in enumerate(pairs, start=1):
+            if (origin, destination) in completed_pairs:
+                continue
+
+            if requests_made and args.delay:
+                time.sleep(args.delay)
+            print(
+                "Request {}/{}: {} -> {}".format(
+                    pair_number, total_pairs, origin, destination
+                ),
+                flush=True,
+            )
+            requests_made += 1
+            try:
+                result = shortest_route(origin, destination, landmarks, api_key)
+            except RoutesApiError as error:
+                print(
+                    "Error for {} -> {}: {}".format(origin, destination, error),
+                    file=sys.stderr,
+                )
+                return 1
+
+            if result["status"] == "ok":
+                write_results(args.output, [result])
+                completed_pairs.add((origin, destination))
+                newly_saved += 1
+            else:
+                write_results(args.output, [result])
+                print(
+                    "No route for {} -> {}; recorded and will be retried on resume.".format(
+                        origin, destination
+                    ),
+                    file=sys.stderr,
+                )
     except (OSError, ValueError, RoutesApiError) as error:
         print("Error: {}".format(error), file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        print(
+            "\nInterrupted; previously saved successful routes are preserved.",
+            file=sys.stderr,
+        )
+        return 130
 
-    print("Wrote {} route result(s) to {}.".format(len(results), args.output))
+    print(
+        "Saved {} new successful route(s) to {}.".format(newly_saved, args.output)
+    )
     return 0
 
 

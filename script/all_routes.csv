@@ -1,0 +1,83 @@
+origin,destination,distance_meters,distance_kilometers,duration,selected_route,routes_considered,route_labels,status
+Phsar Daeum Kor,Deers Garden,2961,2.961,648s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Phsar Daeum Kor,Orussey Market,2484,2.484,603s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Olympic Market,1930,1.930,516s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Phsar Daeum Kor,Toul Tompong Market,3125,3.125,740s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Bassac Lane,3988,3.988,1005s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Coconut Park I,6090,6.090,1336s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Sisowath Riverside Park,4548,4.548,1147s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Phsar Daeum Kor,Psar Kandal,4467,4.467,1133s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Phsar Thmey,3538,3.538,895s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Phsar Daeum Kor,The Old Market,4381,4.381,1112s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Phsar Daeum Kor,Phnom Penh Night Market,4606,4.606,1177s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Deers Garden,Phsar Daeum Kor,2589,2.589,598s,1,2,DEFAULT_ROUTE,ok
+Deers Garden,Orussey Market,1466,1.466,415s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Olympic Market,2261,2.261,617s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Toul Tompong Market,3679,3.679,945s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Bassac Lane,3819,3.819,787s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Coconut Park I,5922,5.922,1118s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Sisowath Riverside Park,2553,2.553,539s,1,3,DEFAULT_ROUTE,ok
+Deers Garden,Psar Kandal,2593,2.593,632s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Deers Garden,Phsar Thmey,1425,1.425,423s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Deers Garden,The Old Market,1800,1.800,420s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Deers Garden,Phnom Penh Night Market,2100,2.100,453s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Phsar Daeum Kor,2181,2.181,526s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Deers Garden,1454,1.454,403s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Olympic Market,1786,1.786,445s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Toul Tompong Market,2822,2.822,721s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Bassac Lane,2377,2.377,541s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Coconut Park I,4370,4.370,903s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Orussey Market,Sisowath Riverside Park,2056,2.056,542s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Psar Kandal,1975,1.975,527s,1,3,DEFAULT_ROUTE,ok
+Orussey Market,Phsar Thmey,1226,1.226,294s,2,2,DEFAULT_ROUTE_ALTERNATE,ok
+Orussey Market,The Old Market,2262,2.262,545s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Orussey Market,Phnom Penh Night Market,2545,2.545,597s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Phsar Daeum Kor,1534,1.534,363s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Deers Garden,2477,2.477,641s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Orussey Market,1801,1.801,464s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Toul Tompong Market,1735,1.735,498s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Bassac Lane,2427,2.427,643s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Coconut Park I,4749,4.749,1014s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Sisowath Riverside Park,3791,3.791,915s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Psar Kandal,3711,3.711,900s,1,3,DEFAULT_ROUTE,ok
+Olympic Market,Phsar Thmey,2867,2.867,664s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Olympic Market,The Old Market,3926,3.926,1028s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Olympic Market,Phnom Penh Night Market,4151,4.151,1093s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,Phsar Daeum Kor,2165,2.165,531s,1,3,DEFAULT_ROUTE,ok
+Toul Tompong Market,Deers Garden,3800,3.800,952s,1,3,DEFAULT_ROUTE,ok
+Toul Tompong Market,Orussey Market,2838,2.838,744s,1,3,DEFAULT_ROUTE,ok
+Toul Tompong Market,Olympic Market,1947,1.947,547s,1,3,DEFAULT_ROUTE,ok
+Toul Tompong Market,Bassac Lane,2971,2.971,715s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,Coconut Park I,4080,4.080,845s,1,3,DEFAULT_ROUTE,ok
+Toul Tompong Market,Sisowath Riverside Park,4828,4.828,1195s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,Psar Kandal,4747,4.747,1180s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,Phsar Thmey,3915,3.915,946s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,The Old Market,5029,5.029,1213s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Toul Tompong Market,Phnom Penh Night Market,5331,5.331,1282s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Bassac Lane,Phsar Daeum Kor,3637,3.637,842s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Deers Garden,3854,3.854,816s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Orussey Market,2374,2.374,557s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Olympic Market,2640,2.640,681s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Toul Tompong Market,3011,3.011,675s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Coconut Park I,2276,2.276,445s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Sisowath Riverside Park,2471,2.471,553s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Bassac Lane,Psar Kandal,2391,2.391,538s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Bassac Lane,Phsar Thmey,2456,2.456,517s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,The Old Market,2709,2.709,569s,1,3,DEFAULT_ROUTE,ok
+Bassac Lane,Phnom Penh Night Market,3011,3.011,637s,2,3,DEFAULT_ROUTE_ALTERNATE,ok
+Coconut Park I,Phsar Daeum Kor,5452,5.452,1116s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Deers Garden,6007,6.007,1120s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Orussey Market,4527,4.527,860s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Olympic Market,4957,4.957,1020s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Toul Tompong Market,4085,4.085,869s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Bassac Lane,2599,2.599,525s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Sisowath Riverside Park,3518,3.518,591s,1,2,DEFAULT_ROUTE,ok
+Coconut Park I,Psar Kandal,3438,3.438,577s,1,2,DEFAULT_ROUTE,ok
+Coconut Park I,Phsar Thmey,4609,4.609,821s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,The Old Market,4156,4.156,735s,1,3,DEFAULT_ROUTE,ok
+Coconut Park I,Phnom Penh Night Market,4072,4.072,689s,1,2,DEFAULT_ROUTE,ok
+Sisowath Riverside Park,Phsar Daeum Kor,4090,4.090,987s,1,3,DEFAULT_ROUTE,ok
+Sisowath Riverside Park,Deers Garden,2648,2.648,534s,1,3,DEFAULT_ROUTE,ok
+Sisowath Riverside Park,Orussey Market,2240,2.240,578s,1,3,DEFAULT_ROUTE,ok
+Sisowath Riverside Park,Olympic Market,3762,3.762,1006s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Sisowath Riverside Park,Toul Tompong Market,4907,4.907,1196s,3,3,DEFAULT_ROUTE_ALTERNATE,ok

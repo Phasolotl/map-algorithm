@@ -1,0 +1,4 @@
+origin,destination,distance_meters,distance_kilometers,duration,selected_route,routes_considered,route_labels,status
+Phsar Daeum Kor,Deers Garden,2961,2.961,648s,3,3,DEFAULT_ROUTE_ALTERNATE,ok
+Deers Garden,Orussey Market,1466,1.466,415s,1,3,DEFAULT_ROUTE,ok
+Phsar Daeum Kor,Orussey Market,2484,2.484,603s,1,3,DEFAULT_ROUTE,ok
