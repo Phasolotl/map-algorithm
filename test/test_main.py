@@ -8,9 +8,10 @@ from graph import Graph
 
 
 class TestMain(unittest.TestCase):
-    def run_cli(self, answers):
+    def run_cli(self, answers, graph=None):
         output = io.StringIO()
-        graph = Graph()
+        if graph is None:
+            graph = Graph()
         with patch.object(main, "Graph", return_value=graph):
             with patch("builtins.input", side_effect=answers):
                 with redirect_stdout(output):
@@ -40,8 +41,12 @@ class TestMain(unittest.TestCase):
         self.assertIn("Goodbye.", output)
 
     def test_unreachable_route_is_reported(self):
+        graph = Graph()
+        graph.adjacency_list.clear()
+        graph.add_location("Phnom Penh Night Market")
+        graph.add_location("Phsar Daeum Kor")
         output = self.run_cli(
-            ["Phnom Penh Night Market", "Phsar Daeum Kor", "n"]
+            ["Phnom Penh Night Market", "Phsar Daeum Kor", "n"], graph
         )
 
         self.assertIn(

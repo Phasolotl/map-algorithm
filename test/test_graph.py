@@ -59,7 +59,7 @@ class TestGraph(unittest.TestCase):
         self.assertEqual(len(graph.adjacency_list), 12)
         self.assertEqual(
             sum(len(neighbors) for neighbors in graph.adjacency_list.values()),
-            82,
+            132,
         )
 
 

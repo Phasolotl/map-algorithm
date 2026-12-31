@@ -13,7 +13,7 @@ Dijkstra's shortest-path algorithm. Road distances are stored in kilometers.
 
 ## Route data
 
-By default, `Graph` loads `script/all_routes.csv`. The CSV must include
+By default, `Graph` loads `data/all_routes.csv`. The CSV must include
 `origin`, `destination`, `distance_kilometers`, and `status` columns. Rows
 whose status is `ok` are added to the graph; other rows are ignored.
 

@@ -7,7 +7,7 @@ class Graph:
     def __init__(self, csv_path=None):
         self.adjacency_list = {}
         if csv_path is None:
-            csv_path = Path(__file__).resolve().parent / "script" / "all_routes.csv"
+            csv_path = Path(__file__).resolve().parent / "data" / "all_routes.csv"
         self._load_routes(csv_path)
 
     def _load_routes(self, csv_path):
