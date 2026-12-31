@@ -63,6 +63,18 @@ class TestMain(unittest.TestCase):
         self.assertIn("Number of intermediate stops: 0", output)
         self.assertIn("Total distance: 0.00 km", output)
 
+    def test_route_displays_distance_for_each_leg(self):
+        graph = Graph()
+        graph.adjacency_list.clear()
+        graph.add_edge("A", "B", 1.25)
+        graph.add_edge("B", "C", 2.5)
+
+        output = self.run_cli(["A", "C", "n"], graph)
+
+        self.assertIn("|  1.25 km", output)
+        self.assertIn("|  2.50 km", output)
+        self.assertIn("Total distance: 3.75 km", output)
+
 
 if __name__ == "__main__":
     unittest.main()

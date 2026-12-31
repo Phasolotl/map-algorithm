@@ -8,7 +8,7 @@ def _display_locations(graph):
         print(f"  - {location}")
 
 
-def _display_route(start, destination, distance, path):
+def _display_route(graph, start, destination, distance, path):
     print(f"\nStarting point: {start}")
     print(f"Destination:    {destination}")
     print("\nShortest route:")
@@ -16,7 +16,9 @@ def _display_route(start, destination, distance, path):
     for index, location in enumerate(path):
         print(location)
         if index < len(path) - 1:
-            print("    |\n    v")
+            next_location = path[index + 1]
+            leg_distance = graph.get_neighbors(location)[next_location]
+            print(f"    |  {leg_distance:.2f} km\n    v")
 
     stops = max(0, len(path) - 2)
     print(f"\nNumber of intermediate stops: {stops}")
@@ -45,7 +47,7 @@ def main():
             continue
 
         if path:
-            _display_route(start, destination, distance, path)
+            _display_route(graph, start, destination, distance, path)
         else:
             print(f"\nNo route found from {start} to {destination}.")
 
